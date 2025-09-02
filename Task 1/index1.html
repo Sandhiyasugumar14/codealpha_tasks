@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stylish Image Gallery</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+      color: #222;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 2.5rem;
+      font-weight: bold;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+    }
+
+    /* Filter buttons */
+    .filters {
+      margin-bottom: 25px;
+    }
+
+    .filters button {
+      padding: 10px 20px;
+      margin: 8px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      background: #fff;
+      color: #333;
+      font-weight: bold;
+      transition: background 0.3s, transform 0.2s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .filters button:hover {
+      background: #6a11cb;
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .filters button.active {
+      background: #2575fc;
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+    }
+
+    /* Gallery grid */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      padding: 10px;
+    }
+
+    .gallery figure {
+      margin: 0;
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .gallery figure:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      cursor: pointer;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.07);
+    }
+
+    .gallery figcaption {
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      background: #fafafa;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.9);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(255,255,255,0.3);
+    }
+
+    .lightbox .close, .lightbox .prev, .lightbox .next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 2.5rem;
+      color: #fff;
+      background: rgba(0,0,0,0.5);
+      border: none;
+      cursor: pointer;
+      padding: 10px 15px;
+      border-radius: 50%;
+    }
+
+    .lightbox .close {
+      top: 30px;
+      right: 30px;
+      transform: none;
+      font-size: 2rem;
+    }
+
+    .lightbox .prev { left: 50px; }
+    .lightbox .next { right: 50px; }
+  </style>
+</head>
+<body>
+
+  <h1>✨ My Gallery ✨</h1>
+
+  <!-- Filter Buttons -->
+  <div class="filters">
+    <button class="active" onclick="filterGallery('all', this)">All</button>
+    <button onclick="filterGallery('nature', this)">Nature</button>
+    <button onclick="filterGallery('animals', this)">Animals</button>
+    <button onclick="filterGallery('city', this)">City</button>
+  </div>
+
+  <!-- Gallery Section -->
+  <div class="gallery">
+
+    <!-- Nature -->
+    <figure data-category="nature">
+      <img src="https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg"csum. alt="Mountain Lake">
+      <figcaption>Mountain Lake</figcaption>
+    </figure>
+    <figure data-category="nature">
+      <img src="https://images.pexels.com/photos/6354477/pexels-photo-6354477.jpeg" alt="Forest River">
+      <figcaption>Forest River</figcaption>
+    </figure>
+    <figure data-category="nature">
+      <img src="https://picsum.photos/id/1016/600/400" alt="Brown Hills">
+      <figcaption>Brown Hills</figcaption>
+    </figure>
+    <figure data-category="nature">
+      <img src="https://alittleadrift.com/wp-content/uploads/2011/09/best-waterfalls-world.jpeg" alt="Waterfall">
+      <figcaption>Waterfall</figcaption>
+    </figure>
+
+    <!-- Animals -->
+    <figure data-category="animals">
+      <img src="https://picsum.photos/id/237/600/400" alt="Dog">
+      <figcaption>Dog</figcaption>
+    </figure>
+    <figure data-category="animals">
+      <img src="https://picsum.photos/id/433/600/400" alt="Bear">
+      <figcaption>Bear</figcaption>
+    </figure>
+    <figure data-category="animals">
+      <img src="https://picsum.photos/id/219/600/400" alt="Leopard">
+      <figcaption>Leopard</figcaption>
+    </figure>
+    <figure data-category="animals">
+      <img src="https://cdn.pixabay.com/photo/2016/12/05/11/39/fox-1883658_640.jpg" alt="Fox">
+      <figcaption>Fox</figcaption>
+    </figure>
+
+    <!-- City -->
+    <figure data-category="city">
+      <img src="https://picsum.photos/id/1011/600/400" alt="City Skyline">
+      <figcaption>City Skyline</figcaption>
+    </figure>
+    <figure data-category="city">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRI09TmU4ss2jy939ReSAdhHzgAi5ACrpqQgA&s" alt="Night City">
+      <figcaption>Night City</figcaption>
+    </figure>
+    <figure data-category="city">
+      <img src="https://images.pexels.com/photos/2918148/pexels-photo-2918148.jpeg" alt="Old Street">
+      <figcaption>Old Street</figcaption>
+    </figure>
+    <figure data-category="city">
+      <img src="https://static.designboom.com/wp-content/uploads/2019/06/melike-alt%C4%B1n%C4%B1s%CC%A7%C4%B1k-architects-istanbul-radio-tower-600.jpg" alt="Modern Towers">
+      <figcaption>Modern Towers</figcaption>
+    </figure>
+
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="close" onclick="closeLightbox()">✖</button>
+    <button class="prev" onclick="changeImage(-1)">❮</button>
+    <img id="lightbox-img" src="">
+    <button class="next" onclick="changeImage(1)">❯</button>
+  </div>
+
+  <script>
+    // Filtering
+    function filterGallery(category, btn) {
+      let figures = document.querySelectorAll('.gallery figure');
+      let buttons = document.querySelectorAll('.filters button');
+
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      figures.forEach(fig => {
+        if (category === 'all' || fig.dataset.category === category) {
+          fig.style.display = 'block';
+        } else {
+          fig.style.display = 'none';
+        }
+      });
+    }
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    let images = document.querySelectorAll('.gallery img');
+    let currentIndex = 0;
+
+    images.forEach((img, index) => {
+      img.addEventListener('click', () => {
+        lightbox.style.display = 'flex';
+        lightboxImg.src = img.src;
+        currentIndex = index;
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.style.display = 'none';
+    }
+
+    function changeImage(direction) {
+      currentIndex = (currentIndex + direction + images.length) % images.length;
+      lightboxImg.src = images[currentIndex].src;
+    }
+  </script>
+
+</body>
+</html>
